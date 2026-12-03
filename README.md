@@ -46,6 +46,7 @@ The planner distinguishes fixed commitments, flexible activities, and available 
 The application supports three goal types:
 
 **University courses**
+
 - Course details and semester.
 - Syllabus, topics, and subtopics.
 - Lecture timetable and upcoming lecture topics.
@@ -53,11 +54,13 @@ The application supports three goal types:
 - Exam coverage and practice progress.
 
 **Books**
+
 - Title, author, chapters, and sections.
 - Reading progress and estimated time.
 - Target completion date.
 
 **Personal achievements**
+
 - Skills, projects, certifications, and other learning objectives.
 - Milestones, tasks, estimates, and deadlines.
 
@@ -226,6 +229,7 @@ The application has four main components.
 ### Frontend
 
 Responsible for:
+
 - Responsive user interface and navigation.
 - Dashboards and calendars.
 - Forms and input feedback.
@@ -236,6 +240,7 @@ Responsible for:
 ### Backend
 
 Responsible for:
+
 - Authentication and authorization.
 - User and academic data operations.
 - Scheduling and rescheduling logic.
@@ -260,15 +265,15 @@ The AI should use stored information as context rather than repeatedly asking fo
 
 The following is a proposed stack and can be changed as implementation needs become clearer.
 
-| Layer | Suggested technology | Purpose |
-|---|---|---|
-| Frontend | [Next.js](https://nextjs.org/) with React | Responsive web application |
-| Styling | Tailwind CSS and an accessible component library | Consistent interface |
-| Database | [PostgreSQL](https://www.postgresql.org/) | Persistent relational data |
-| Backend services | [Supabase](https://supabase.com/) | Database, authentication, storage, server functions |
-| Hosting | [Vercel](https://vercel.com/) or comparable provider | Online deployment |
-| AI | [OpenAI API](https://platform.openai.com/) | Syllabus analysis and intelligent planning |
-| File storage | Private object storage | Uploaded academic documents |
+| Layer            | Suggested technology                                 | Purpose                                             |
+| ---------------- | ---------------------------------------------------- | --------------------------------------------------- |
+| Frontend         | [Next.js](https://nextjs.org/) with React            | Responsive web application                          |
+| Styling          | Tailwind CSS and an accessible component library     | Consistent interface                                |
+| Database         | [PostgreSQL](https://www.postgresql.org/)            | Persistent relational data                          |
+| Backend services | [Supabase](https://supabase.com/)                    | Database, authentication, storage, server functions |
+| Hosting          | [Vercel](https://vercel.com/) or comparable provider | Online deployment                                   |
+| AI               | [OpenAI API](https://platform.openai.com/)           | Syllabus analysis and intelligent planning          |
+| File storage     | Private object storage                               | Uploaded academic documents                         |
 
 Keep AI API keys and other secrets on the backend. Apply database access policies so users can access only their own records.
 
@@ -324,6 +329,7 @@ AI integrations should receive only the information needed for the requested ope
 ## Development Roadmap
 
 ### Phase 1 — Functional Foundation
+
 - Responsive interface.
 - Registration, login, and account management.
 - Database and user profiles.
@@ -333,6 +339,7 @@ AI integrations should receive only the information needed for the requested ope
 - Persistent data storage.
 
 ### Phase 2 — Academic Management
+
 - Syllabus uploads.
 - Syllabus extraction and approval.
 - AI-generated syllabi.
@@ -341,6 +348,7 @@ AI integrations should receive only the information needed for the requested ope
 - Exam dates and exam coverage.
 
 ### Phase 3 — Intelligent Planning
+
 - AI study-session suggestions.
 - Student approval workflow.
 - Preparation-before-lecture rule.
@@ -349,6 +357,7 @@ AI integrations should receive only the information needed for the requested ope
 - Automatic schedule recalculation.
 
 ### Phase 4 — Progress and Readiness
+
 - Study logs.
 - Exercise tracking.
 - Academic readiness.
@@ -357,6 +366,7 @@ AI integrations should receive only the information needed for the requested ope
 - Performance-based duration estimates.
 
 ### Phase 5 — Production Readiness
+
 - Security review.
 - Cross-device and responsive testing.
 - Backup and recovery testing.
