@@ -1,0 +1,110 @@
+# ==============================================================================
+# Smart Study Planner - GitHub .gitignore
+# Stack: Next.js (React/TypeScript), Tailwind CSS, Supabase, PostgreSQL, OpenAI
+# ==============================================================================
+
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# --- Next.js & Build Outputs ---
+.next/
+out/
+build/
+dist/
+.turbo/
+.swc/
+
+# --- Environment Variables & Secrets (NEVER commit secrets) ---
+.env
+.env.*
+!.env.example
+!.env.template
+
+# --- Vercel ---
+.vercel/
+
+# --- Supabase Local Development ---
+supabase/.branches/
+supabase/.temp/
+.supabase/
+
+# --- Database & Local Storage ---
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+postgres-data/
+pgdata/
+uploads/
+tmp/
+
+# --- Testing & Coverage ---
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+.vitest/
+
+# --- TypeScript ---
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Logs & Debug ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# --- Package Manager Locks (keep lockfile of choice; ignore mismatched ones if needed) ---
+# Uncomment if standardizing on a single package manager:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# --- Python (optional local scripts / spec-kit tooling) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.uv/
+.pytest_cache/
+
+# --- IDEs & Editors ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# --- OS Generated Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# --- Spec-Kit / AI Local Scratch ---
+*.local.md
+.specify/scratch/
