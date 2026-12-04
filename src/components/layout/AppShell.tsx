@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { signOut } from '@/app/(auth)/actions';
 import { NAV_ITEMS } from './nav';
 import { QuickActions } from './QuickActions';
 
@@ -52,19 +51,6 @@ function Brand() {
   );
 }
 
-function SignOutButton() {
-  return (
-    <form action={signOut}>
-      <button
-        type="submit"
-        className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
-      >
-        Sign out
-      </button>
-    </form>
-  );
-}
-
 export function AppShell({ displayName, children }: { displayName: string; children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -105,8 +91,7 @@ export function AppShell({ displayName, children }: { displayName: string; child
           <NavLinks />
         </nav>
         <div className="border-t border-slate-200 pt-3">
-          <p className="truncate px-3 pb-1 text-xs text-slate-600">Signed in as {displayName}</p>
-          <SignOutButton />
+          <p className="truncate px-3 pb-1 text-xs text-slate-600">Studying as {displayName}</p>
         </div>
       </aside>
 
@@ -165,8 +150,7 @@ export function AppShell({ displayName, children }: { displayName: string; child
             <NavLinks onNavigate={() => setDrawerOpen(false)} />
           </nav>
           <div className="border-t border-slate-200 pt-3">
-            <p className="truncate px-3 pb-1 text-xs text-slate-600">Signed in as {displayName}</p>
-            <SignOutButton />
+            <p className="truncate px-3 pb-1 text-xs text-slate-600">Studying as {displayName}</p>
           </div>
         </div>
       </dialog>

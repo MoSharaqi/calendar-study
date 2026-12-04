@@ -33,10 +33,9 @@ export async function api<T = unknown>(
     credentials: 'same-origin',
   });
   if (res.status === 401) {
-    // A full reload is deliberate: it drops all client state from the expired session.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname)}`);
-    throw new ApiError('Your session expired. Please sign in again.', 401);
+    // A full reload lets the proxy start a fresh guest session.
+    window.location.reload();
+    throw new ApiError('Your session expired. Reloading…', 401);
   }
   if (res.status === 204) return undefined as T;
   const data = (await res.json().catch(() => ({}))) as {

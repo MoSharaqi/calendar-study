@@ -75,9 +75,9 @@ export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
   return { db, userId: sub, email };
 });
 
-/** For Server Components / Actions: the auth context, or redirect to /login. */
+/** For Server Components / Actions: the auth context, or reload so the proxy can start a guest session. */
 export async function requireUserOrRedirect(): Promise<AuthContext> {
   const ctx = await getAuthContext();
-  if (!ctx) redirect('/login');
+  if (!ctx) redirect('/dashboard');
   return ctx;
 }

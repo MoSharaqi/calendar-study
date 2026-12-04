@@ -74,7 +74,7 @@ begin
   insert into public.profiles (id, display_name, timezone)
   values (
     new.id,
-    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), split_part(new.email, '@', 1)),
+    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), nullif(split_part(coalesce(new.email, ''), '@', 1), ''), 'Student'),
     v_tz
   );
 
@@ -386,7 +386,7 @@ create index study_sessions_user_status_idx on public.study_sessions (user_id, s
 insert into public.profiles (id, display_name, timezone)
 select
   u.id,
-  coalesce(nullif(trim(u.raw_user_meta_data ->> 'display_name'), ''), split_part(u.email, '@', 1)),
+  coalesce(nullif(trim(u.raw_user_meta_data ->> 'display_name'), ''), nullif(split_part(coalesce(u.email, ''), '@', 1), ''), 'Student'),
   case
     when public.is_valid_timezone(coalesce(u.raw_user_meta_data ->> 'timezone', 'UTC'))
       then coalesce(u.raw_user_meta_data ->> 'timezone', 'UTC')

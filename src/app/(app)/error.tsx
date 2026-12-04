@@ -36,10 +36,10 @@ export default function AppError({
           Try again
         </button>
         <a
-          href="/login"
+          href="/dashboard"
           className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
         >
-          Back to sign in
+          Go to dashboard
         </a>
       </div>
     </div>

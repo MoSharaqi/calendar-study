@@ -57,7 +57,7 @@ export function ProfileForm({ profile, email }: { profile: ProfileRow; email: st
           required
           onChange={(e) => setForm({ ...form, display_name: e.target.value })}
         />
-        <Input label="Email" value={email ?? ''} disabled hint="Your sign-in address." />
+        {email && <Input label="Email" value={email} disabled hint="Your sign-in address." />}
         <Select
           label="Time zone"
           value={form.timezone}

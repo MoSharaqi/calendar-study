@@ -1,33 +1,26 @@
 /**
  * T029: MVP acceptance journey (PRD §25) against a running app + Supabase.
  *
- * Requires a Supabase stack with email confirmation disabled (the `supabase start`
- * default) and NEXT_PUBLIC_SUPABASE_URL set; otherwise the suite is skipped.
+ * Sign-up/login are switched off: every new browser context gets a guest account.
+ * Requires a Supabase stack with anonymous sign-ins enabled and
+ * NEXT_PUBLIC_SUPABASE_URL set; otherwise the suite is skipped.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { randomUUID } from 'node:crypto';
 
 test.skip(
   !process.env.NEXT_PUBLIC_SUPABASE_URL,
   'Needs a Supabase stack (NEXT_PUBLIC_SUPABASE_URL)',
 );
 
-const PASSWORD = 'Correct-Horse-9';
-
 function isoDate(offsetDays = 0) {
   const d = new Date(Date.now() + offsetDays * 86_400_000);
   return d.toISOString().slice(0, 10);
 }
 
-async function register(page: Page, name: string) {
-  const email = `e2e-${randomUUID()}@example.test`;
-  await page.goto('/register');
-  await page.getByLabel('Display name').fill(name);
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
-  await page.getByRole('button', { name: 'Create account' }).click();
+/** A fresh browser context becomes a new guest on its first visit. */
+async function startAsGuest(page: Page) {
+  await page.goto('/');
   await expect(page).toHaveURL(/\/dashboard/);
-  return email;
 }
 
 test.describe('MVP journey', () => {
@@ -40,9 +33,11 @@ test.describe('MVP journey', () => {
     );
     test.setTimeout(120_000);
 
-    // US1: register lands on the dashboard with a server-verified session.
-    await register(page, 'Mona');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hello, Mona');
+    // A first visit lands on the dashboard as a guest.
+    await startAsGuest(page);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hello, Student');
+    await page.goto('/login');
+    await expect(page).toHaveURL(/\/dashboard/);
 
     // US2: routine with wake/sleep times.
     await page.goto('/settings');
@@ -122,22 +117,20 @@ test.describe('MVP journey', () => {
     // US1 #4: another student cannot read this course, via API or UI.
     const other = await browser.newContext();
     const otherPage = await other.newPage();
-    await register(otherPage, 'Omar');
+    await startAsGuest(otherPage);
     const res = await otherPage.request.get(`/api/courses/${courseId}`);
     expect(res.status()).toBe(404);
     await otherPage.goto('/courses');
     await expect(otherPage.getByText('Calculus II')).toHaveCount(0);
     await other.close();
 
-    // Sign out returns to login and protects app routes.
-    await page.getByRole('button', { name: 'Sign out' }).first().click();
-    await expect(page).toHaveURL(/\/login/);
-    await page.goto('/dashboard');
-    await expect(page).toHaveURL(/\/login/);
+    // The guest's data survives a reload (same session cookie).
+    await page.reload();
+    await expect(page.getByRole('link', { name: /Calculus II/ })).toBeVisible();
   });
 
   test('all nine routes fit the viewport without horizontal scrolling', async ({ page }) => {
-    await register(page, 'Layout');
+    await startAsGuest(page);
     for (const route of [
       '/dashboard',
       '/calendar',
@@ -159,7 +152,7 @@ test.describe('MVP journey', () => {
     }
   });
 
-  test('unauthenticated API calls are rejected', async ({ request }) => {
+  test('API calls without a session are rejected', async ({ request }) => {
     const res = await request.get('/api/courses');
     expect(res.status()).toBe(401);
   });
