@@ -378,3 +378,24 @@ create index calendar_events_user_start_idx on public.calendar_events (user_id, 
 create index calendar_events_recurring_idx  on public.calendar_events (user_id) where recurrence_rule is not null;
 create index study_sessions_user_start_idx  on public.study_sessions (user_id, planned_start_at);
 create index study_sessions_user_status_idx on public.study_sessions (user_id, status);
+
+-- -----------------------------------------------------------------------------
+-- Backfill: accounts created before this migration have no profile or routine.
+-- Safe to re-run.
+-- -----------------------------------------------------------------------------
+insert into public.profiles (id, display_name, timezone)
+select
+  u.id,
+  coalesce(nullif(trim(u.raw_user_meta_data ->> 'display_name'), ''), split_part(u.email, '@', 1)),
+  case
+    when public.is_valid_timezone(coalesce(u.raw_user_meta_data ->> 'timezone', 'UTC'))
+      then coalesce(u.raw_user_meta_data ->> 'timezone', 'UTC')
+    else 'UTC'
+  end
+from auth.users u
+on conflict (id) do nothing;
+
+insert into public.routines (user_id, wake_time, sleep_time)
+select u.id, '07:00', '23:00'
+from auth.users u
+where not exists (select 1 from public.routines r where r.user_id = u.id and r.is_active);
