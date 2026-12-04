@@ -5,7 +5,8 @@
  * given a Supabase *anonymous* (guest) account on their first page view. Their data
  * stays tied to that browser's session cookie and is still isolated by RLS.
  *
- * Requires "Allow anonymous sign-ins" in Supabase → Authentication → Sign In / Providers.
+ * Requires both "Allow new users to sign up" and "Allow anonymous sign-ins" in
+ * Supabase → Authentication → Sign In / Providers.
  *
  * API routes are NOT handled here: each route handler verifies the session itself
  * and returns 401 JSON (authorization is enforced at the handler and again by RLS).
@@ -53,7 +54,7 @@ export async function proxy(request: NextRequest) {
     const { error } = await supabase.auth.signInAnonymously();
     if (error) {
       return new NextResponse(
-        `Could not start a guest session (${error.message}). Enable anonymous sign-ins in Supabase.`,
+        `Could not start a guest session (${error.message}). In Supabase → Authentication → Sign In / Providers, turn on both “Allow new users to sign up” and “Allow anonymous sign-ins”.`,
         { status: 503 },
       );
     }
