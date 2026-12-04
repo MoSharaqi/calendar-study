@@ -360,6 +360,12 @@ drop policy profiles_delete_own on public.profiles;
 -- The anon role gets nothing.
 revoke all on all tables in schema public from anon;
 
+-- Newer Supabase projects don't grant table access automatically. RLS above still
+-- limits every row to its owner; this only lets signed-in users (and guests) query.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on function public.is_valid_timezone(text) to authenticated;
+
 -- -----------------------------------------------------------------------------
 -- Indexes (user_id first for RLS filtering, then common access paths)
 -- -----------------------------------------------------------------------------
